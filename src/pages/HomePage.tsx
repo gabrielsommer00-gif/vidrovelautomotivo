@@ -316,7 +316,7 @@ export function HomePage({ products, onNavigate }: HomePageProps) {
                 Serviços na oficina
               </p>
               <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950 text-balance">
-                Instalação, conserto de mecanismos e películas automotivas
+                Para-brisas, máquinas de vidro, retrovisores e restauração de faróis
               </h2>
             </div>
             <button

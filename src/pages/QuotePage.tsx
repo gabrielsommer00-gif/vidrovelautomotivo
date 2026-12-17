@@ -32,6 +32,8 @@ const SERVICE_OPTIONS = [
   'Reparo de Trinca no Para-brisa',
   'Vidro Lateral / Porta / Vigia Traseiro',
   'Máquina de Vidro / Fechadura',
+  'Instalação / Substituição de Retrovisor',
+  'Polimento e Vitrificação de Faróis',
   'Aplicação de Película Automotiva',
   'Acessórios Elétricos / Alarme / Som',
   'Gravação de Chassi nos Vidros',

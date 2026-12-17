@@ -1,14 +1,42 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Play } from 'lucide-react';
+import { BrandLogo } from './BrandLogo';
 
 interface IntroVignetteProps {
   onStartReveal?: () => void;
   onFinished: () => void;
 }
 
+type IntroDeviceVariant = 'mobile' | 'desktop';
+
+const MOBILE_VIDEO_SRC = '/videos/abertura-mobile.mp4';
+const DESKTOP_VIDEO_SRC = '/videos/abertura-desktop.mp4';
+const MOBILE_MEDIA_QUERY = '(max-width: 767px)';
+
 const FADE_DURATION_MS = 700;
 const STARTUP_TIMEOUT_MS = 8000;
 const PLAYBACK_SAFETY_TIMEOUT_MS = 12000;
+
+function detectDeviceVariant(): IntroDeviceVariant {
+  if (typeof window === 'undefined') return 'desktop';
+  return window.matchMedia(MOBILE_MEDIA_QUERY).matches ? 'mobile' : 'desktop';
+}
+
+function shouldUseCoverFit(variant: IntroDeviceVariant): boolean {
+  if (typeof window === 'undefined') return variant === 'desktop';
+  const width = window.innerWidth;
+  const height = window.innerHeight;
+  if (!width || !height) return false;
+  const aspect = width / height;
+
+  if (variant === 'desktop') {
+    // Preenche toda a área em telas widescreen padrão (16:9 / 16:10 próximas) sem cortar a marca.
+    return aspect >= 1.64 && aspect <= 1.92;
+  }
+
+  // Em celulares 9:16 preenche 100%; em telas muito estreitas preserva as laterais da logo sem cortes.
+  return aspect >= 0.53 && aspect <= 0.62;
+}
 
 export function IntroVignette({ onStartReveal, onFinished }: IntroVignetteProps) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
@@ -25,8 +53,15 @@ export function IntroVignette({ onStartReveal, onFinished }: IntroVignetteProps)
   onStartRevealRef.current = onStartReveal;
   onFinishedRef.current = onFinished;
 
+  const [deviceVariant, setDeviceVariant] = useState<IntroDeviceVariant>(() => detectDeviceVariant());
+  const [useCoverFit, setUseCoverFit] = useState<boolean>(() =>
+    shouldUseCoverFit(detectDeviceVariant())
+  );
+  const [hasFirstFrame, setHasFirstFrame] = useState(false);
   const [isFadingOut, setIsFadingOut] = useState(false);
   const [autoplayBlocked, setAutoplayBlocked] = useState(false);
+
+  const activeVideoSrc = deviceVariant === 'mobile' ? MOBILE_VIDEO_SRC : DESKTOP_VIDEO_SRC;
 
   const clearPendingPlaybackTimers = useCallback(() => {
     if (startupTimerRef.current !== null) {
@@ -120,6 +155,33 @@ export function IntroVignette({ onStartReveal, onFinished }: IntroVignetteProps)
   }, [finishImmediately, resetToStart]);
 
   useEffect(() => {
+    const mediaQuery = window.matchMedia(MOBILE_MEDIA_QUERY);
+
+    const syncResponsiveState = () => {
+      const nextVariant: IntroDeviceVariant = mediaQuery.matches ? 'mobile' : 'desktop';
+      setUseCoverFit(shouldUseCoverFit(nextVariant));
+      if (!startedRef.current && !completedRef.current) {
+        setDeviceVariant((prev) => {
+          if (prev !== nextVariant) {
+            playRequestedRef.current = false;
+            setHasFirstFrame(false);
+          }
+          return nextVariant;
+        });
+      }
+    };
+
+    syncResponsiveState();
+    mediaQuery.addEventListener('change', syncResponsiveState);
+    window.addEventListener('resize', syncResponsiveState);
+
+    return () => {
+      mediaQuery.removeEventListener('change', syncResponsiveState);
+      window.removeEventListener('resize', syncResponsiveState);
+    };
+  }, []);
+
+  useEffect(() => {
     prevOverflowRef.current = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
@@ -147,6 +209,12 @@ export function IntroVignette({ onStartReveal, onFinished }: IntroVignetteProps)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  useEffect(() => {
+    if (!startedRef.current && !completedRef.current) {
+      startPlayback();
+    }
+  }, [activeVideoSrc, startPlayback]);
+
   const handleLoadedMetadata = () => {
     const video = videoRef.current;
     if (!video || startedRef.current || completedRef.current) return;
@@ -154,8 +222,18 @@ export function IntroVignette({ onStartReveal, onFinished }: IntroVignetteProps)
     startPlayback();
   };
 
+  const handleFirstFrameReady = () => {
+    setHasFirstFrame(true);
+  };
+
+  const handleCanPlay = () => {
+    setHasFirstFrame(true);
+    startPlayback();
+  };
+
   const handlePlaying = () => {
     startedRef.current = true;
+    setHasFirstFrame(true);
     setAutoplayBlocked(false);
     if (startupTimerRef.current !== null) {
       window.clearTimeout(startupTimerRef.current);
@@ -197,28 +275,57 @@ export function IntroVignette({ onStartReveal, onFinished }: IntroVignetteProps)
       style={{ transition: `opacity ${FADE_DURATION_MS}ms ease-out` }}
       aria-label="Vinheta oficial de abertura VIDROVEL"
     >
+      {/* Fallback visual elegante exibido apenas enquanto o primeiro frame do vídeo carrega */}
+      <div
+        aria-hidden={hasFirstFrame}
+        className={`pointer-events-none absolute inset-0 flex flex-col items-center justify-center bg-[#050608] transition-opacity duration-300 ${
+          hasFirstFrame || autoplayBlocked ? 'opacity-0' : 'opacity-100'
+        }`}
+      >
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'radial-gradient(circle at 50% 48%, rgba(200, 22, 29, 0.14) 0%, rgba(250, 204, 21, 0.05) 28%, rgba(0, 0, 0, 0.96) 72%)',
+          }}
+        />
+        <div className="relative z-10 flex flex-col items-center gap-4 px-6">
+          <BrandLogo variant="light" size="header" withSheen />
+          <div className="w-36 h-[2px] rounded-full bg-white/10 overflow-hidden">
+            <div className="h-full w-1/2 rounded-full bg-gradient-to-r from-[#C8161D] via-yellow-400 to-[#C8161D] animate-pulse" />
+          </div>
+        </div>
+      </div>
+
       <video
+        key={activeVideoSrc}
         ref={videoRef}
-        src="/videos/abertura.mp4"
+        data-intro-variant={deviceVariant}
         autoPlay
         muted
         playsInline
         preload="auto"
+        controls={false}
         disablePictureInPicture
         controlsList="nodownload nofullscreen noremoteplayback"
         onLoadedMetadata={handleLoadedMetadata}
-        onCanPlay={startPlayback}
+        onLoadedData={handleFirstFrameReady}
+        onCanPlay={handleCanPlay}
         onPlaying={handlePlaying}
         onEnded={finishWithFade}
         onError={finishImmediately}
-        className="w-full h-full object-contain select-none pointer-events-none"
-      />
+        className={`relative z-10 w-full h-full ${
+          useCoverFit ? 'object-cover' : 'object-contain'
+        } select-none pointer-events-none transition-opacity duration-300 ${
+          hasFirstFrame ? 'opacity-100' : 'opacity-0'
+        }`}
+      >
+        <source src={activeVideoSrc} type="video/mp4" />
+      </video>
 
       {autoplayBlocked && !isFadingOut && (
-        <div className="absolute inset-0 bg-black/80 flex flex-col items-center justify-center p-6 text-center gap-5">
-          <p className="font-display text-2xl font-extrabold tracking-tight text-yellow-400">
-            VIDROVEL
-          </p>
+        <div className="absolute inset-0 z-20 bg-black/85 flex flex-col items-center justify-center p-6 text-center gap-5">
+          <BrandLogo variant="light" size="header" withSheen />
           <p className="text-sm text-zinc-300 max-w-xs">
             Toque abaixo para assistir à vinheta de abertura ou acessar o site.
           </p>

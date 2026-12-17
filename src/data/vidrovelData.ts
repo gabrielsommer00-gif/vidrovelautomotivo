@@ -117,6 +117,13 @@ export const REAL_PHOTOS = {
   oficinaAtendimentoDuster: '/assets/vidrovel/oficina-atendimento-duster.jpg',
   oficinaEquipeAtendimento: '/assets/vidrovel/oficina-equipe-atendimento.jpg',
   servicoInstalacaoParabrisa: '/assets/vidrovel/servico-instalacao-parabrisa.jpg',
+  servicoParabrisaVentosas: '/assets/vidrovel/servicos/instalacao-parabrisa-ventosas.jpg',
+  servicoRetrovisorPorta1: '/assets/vidrovel/servicos/instalacao-retrovisor-porta-1.jpg',
+  servicoRetrovisorPorta2: '/assets/vidrovel/servicos/substituicao-retrovisor-porta-2.jpg',
+  servicoPolimentoFarol1: '/assets/vidrovel/servicos/polimento-farol-execucao-1.jpg',
+  servicoPolimentoFarol2: '/assets/vidrovel/servicos/polimento-farol-execucao-2.jpg',
+  servicoFarolAntesDepois: '/assets/vidrovel/servicos/restauracao-farol-antes-depois.jpg',
+  servicoFarolVitrificado: '/assets/vidrovel/servicos/vitrificacao-farol-antes-depois.jpg',
   produtoTetoHyundai: '/assets/vidrovel/produto-teto-hyundai.jpg',
   produtoTetoKia: '/assets/vidrovel/produto-teto-kia.jpg',
 };
@@ -127,10 +134,21 @@ export const ILLUSTRATIVE_IMAGES = {
   solarFilm: '/src/assets/images/service_solar_film_1797124654377.jpg',
 };
 
+export interface ServiceGalleryPhoto {
+  src: string;
+  alt: string;
+  caption: string;
+}
+
 export interface ServiceItem {
   id: string;
   index: string;
-  category: 'vidros' | 'mecanica' | 'peliculas' | 'eletrica';
+  category:
+    | 'para-brisa'
+    | 'maquinas-vidro'
+    | 'retrovisores'
+    | 'acessorios-automotivos'
+    | 'servicos-especializados';
   categoryLabel: string;
   title: string;
   summary: string;
@@ -142,35 +160,49 @@ export interface ServiceItem {
   isIllustrative: boolean;
   quoteServiceValue: string;
   confirmationNote?: string;
+  gallery?: ServiceGalleryPhoto[];
 }
 
 export const SERVICES_LIST: ServiceItem[] = [
   {
     id: 'instalacao-vidros',
     index: '01',
-    category: 'vidros',
-    categoryLabel: 'Vidros Automotivos',
-    title: 'Instalação e Substituição de Vidros Automotivos',
+    category: 'para-brisa',
+    categoryLabel: 'Para-brisa',
+    title: 'Instalação e Substituição de Para-brisas e Vidros',
     summary:
-      'Substituição de para-brisas, vidros de portas, laterais fixos, vigias traseiros e quebra-ventos para veículos nacionais e importados diretamente na oficina em Mauá.',
+      'Manuseio e assentamento técnico de para-brisas laminados com ventosas profissionais, proteção interna do veículo e conferência de vedação, além da troca de vidros laterais e vigias traseiros.',
     benefit:
-      'Vedação firme contra infiltrações e ruídos, mantendo a segurança estrutural do veículo e o acabamento de fábrica.',
+      'Assentamento preciso sem infiltrações ou ruídos, preservando a integridade estrutural e a visibilidade original do veículo.',
     technicalScope: [
       'Para-brisas laminados (nacionais e importados)',
+      'Assentamento com dupla ventosa e proteção de acabamento',
       'Vidros temperados de portas, laterais e vigia traseiro',
-      'Remoção cuidadosa e preparo da área de assentamento',
-      'Guarnições e borrachas compatíveis',
+      'Guarnições, canaletas e borrachas compatíveis',
     ],
-    image: REAL_PHOTOS.servicoInstalacaoParabrisa,
-    imageAlt: 'Substituição de para-brisa na oficina VIDROVEL com vidro laminado e ventosas preparados à frente do veículo',
+    image: REAL_PHOTOS.servicoParabrisaVentosas,
+    imageAlt:
+      'Instalação técnica de para-brisa em oficina utilizando dupla ventosa profissional e proteção interna no veículo',
     isIllustrative: false,
     quoteServiceValue: 'Troca de Para-brisa / Vidro Automotivo',
+    gallery: [
+      {
+        src: REAL_PHOTOS.servicoParabrisaVentosas,
+        alt: 'Posicionamento de para-brisa laminado com ventosas profissionais em veículo dentro da oficina',
+        caption: 'Posicionamento do para-brisa com ventosas e proteção da cabine',
+      },
+      {
+        src: REAL_PHOTOS.servicoInstalacaoParabrisa,
+        alt: 'Veículo preparado na oficina VIDROVEL com para-brisa apoiado em cavalete com ventosas',
+        caption: 'Preparação completa do veículo para troca do para-brisa na oficina',
+      },
+    ],
   },
   {
     id: 'maquinas-vidro',
     index: '02',
-    category: 'mecanica',
-    categoryLabel: 'Mecanismos e Portas',
+    category: 'maquinas-vidro',
+    categoryLabel: 'Máquinas de Vidro',
     title: 'Conserto de Máquinas de Vidro e Travas Elétricas',
     summary:
       'Diagnóstico, lubrificação, manutenção e troca de máquinas de vidro manuais e elétricas, motores, cabos, canaletas, fechaduras e travas elétricas.',
@@ -188,10 +220,88 @@ export const SERVICES_LIST: ServiceItem[] = [
     quoteServiceValue: 'Máquina de Vidro / Fechadura',
   },
   {
-    id: 'peliculas-automotivas',
+    id: 'instalacao-retrovisores',
     index: '03',
-    category: 'peliculas',
-    categoryLabel: 'Proteção Solar',
+    category: 'retrovisores',
+    categoryLabel: 'Retrovisores',
+    title: 'Substituição, Instalação e Ajuste de Retrovisores',
+    summary:
+      'Desmontagem cuidadosa da base na porta, fixação mecânica de retrovisores externos, conferência dos pontos internos de aperto e regulagem do conjunto espelho.',
+    benefit:
+      'Fixação firme sem vibrações ou folgas durante a rodagem, mantendo o alinhamento e a visibilidade lateral com segurança.',
+    technicalScope: [
+      'Substituição completa de retrovisores externos danificados',
+      'Fixação e aperto técnico na coluna da porta',
+      'Acesso interno à forração para encaixe e travamento',
+      'Conferência de espelhos, suportes e acabamentos',
+    ],
+    image: REAL_PHOTOS.servicoRetrovisorPorta1,
+    imageAlt:
+      'Técnico instalando e apertando o suporte de retrovisor externo na porta dianteira de veículo',
+    isIllustrative: false,
+    quoteServiceValue: 'Instalação / Substituição de Retrovisor',
+    gallery: [
+      {
+        src: REAL_PHOTOS.servicoRetrovisorPorta1,
+        alt: 'Técnico realizando fixação com chave de fenda no suporte do retrovisor externo da porta',
+        caption: 'Fixação e ajuste preciso do suporte do retrovisor na porta',
+      },
+      {
+        src: REAL_PHOTOS.servicoRetrovisorPorta2,
+        alt: 'Técnico com óculos e luvas realizando montagem interna e fixação de retrovisor na oficina',
+        caption: 'Montagem interna e conferência dos pontos de encaixe com a porta aberta',
+      },
+    ],
+  },
+  {
+    id: 'polimento-vitrificacao-farois',
+    index: '04',
+    category: 'servicos-especializados',
+    categoryLabel: 'Serviços Especializados',
+    title: 'Polimento, Restauração e Vitrificação de Faróis',
+    summary:
+      'Tratamento óptico completo para lentes de faróis opacas, amareladas ou oxidadas, combinando mascaramento protetor, polimento técnico com politriz e acabamento com vitrificação.',
+    benefit:
+      'Recupera a transparência cristalina da lente, melhora a eficiência da iluminação noturna e protege contra novo amarelamento.',
+    technicalScope: [
+      'Avaliação do estado de oxidação e amarelamento da lente',
+      'Mascaramento de proteção nas bordas da lataria e para-choque',
+      'Polimento técnico mecânico com boina apropriada',
+      'Aplicação de vitrificação para proteção óptica duradoura',
+    ],
+    image: REAL_PHOTOS.servicoFarolAntesDepois,
+    imageAlt:
+      'Comparativo antes e depois de restauração e polimento de farol dianteiro devolvendo transparência à lente',
+    isIllustrative: false,
+    quoteServiceValue: 'Polimento e Vitrificação de Faróis',
+    gallery: [
+      {
+        src: REAL_PHOTOS.servicoFarolAntesDepois,
+        alt: 'Resultado comparativo antes e depois da restauração em lente de farol duplo',
+        caption: 'Comparativo Antes e Depois demonstrando recuperação da transparência óptica',
+      },
+      {
+        src: REAL_PHOTOS.servicoPolimentoFarol1,
+        alt: 'Execução de polimento mecânico com politriz e boina de espuma em farol com borda protegida por fita',
+        caption: 'Polimento técnico com politriz e mascaramento protetor da borda',
+      },
+      {
+        src: REAL_PHOTOS.servicoFarolVitrificado,
+        alt: 'Comparativo antes e depois de farol tratado com vitrificação cristalina',
+        caption: 'Resultado Antes e Depois com acabamento vitrificado na lente',
+      },
+      {
+        src: REAL_PHOTOS.servicoPolimentoFarol2,
+        alt: 'Etapa de polimento com boina aplicada diretamente na lente do farol automotivo',
+        caption: 'Acabamento de polimento aplicado sobre lente automotiva',
+      },
+    ],
+  },
+  {
+    id: 'peliculas-automotivas',
+    index: '05',
+    category: 'servicos-especializados',
+    categoryLabel: 'Serviços Especializados',
     title: 'Aplicação de Películas Automotivas (Insulfilm)',
     summary:
       'Aplicação de películas de proteção solar automotiva com diferentes graduações de transparência (como G5, G20 e G35) conforme normas vigentes.',
@@ -209,9 +319,9 @@ export const SERVICES_LIST: ServiceItem[] = [
   },
   {
     id: 'reparo-trincas',
-    index: '04',
-    category: 'vidros',
-    categoryLabel: 'Recuperação Óptica',
+    index: '06',
+    category: 'para-brisa',
+    categoryLabel: 'Para-brisa',
     title: 'Reparo e Recuperação de Trincas em Para-brisas',
     summary:
       'Avaliação técnica de pequenas trincas e impactos no para-brisa para aplicação de resina de contenção, quando tecnicamente possível.',
@@ -230,12 +340,12 @@ export const SERVICES_LIST: ServiceItem[] = [
   },
   {
     id: 'venda-pecas-acessorios',
-    index: '05',
-    category: 'eletrica',
-    categoryLabel: 'Balcão e Acessórios',
-    title: 'Venda de Peças, Palhetas, Borrachas e Acessórios',
+    index: '07',
+    category: 'acessorios-automotivos',
+    categoryLabel: 'Acessórios Automotivos',
+    title: 'Venda e Aplicação de Borrachas, Palhetas e Acessórios',
     summary:
-      'Atendimento direto no balcão para aquisição e instalação de borrachas, palhetas, maçanetas, calhas de chuva, módulos, alarmes e som automotivo.',
+      'Atendimento direto no balcão e na oficina para aquisição e aplicação de borrachas, guarnições, palhetas, maçanetas, calhas de chuva, módulos, alarmes e som automotivo.',
     benefit:
       'Praticidade para resolver vidros, vedação e acessórios do veículo em um só lugar na Av. Capitão João.',
     technicalScope: [
@@ -252,9 +362,9 @@ export const SERVICES_LIST: ServiceItem[] = [
   },
   {
     id: 'gravacao-chassi',
-    index: '06',
-    category: 'vidros',
-    categoryLabel: 'Identificação Veicular',
+    index: '08',
+    category: 'servicos-especializados',
+    categoryLabel: 'Serviços Especializados',
     title: 'Gravação de Número de Chassi nos Vidros',
     summary:
       'Serviço de gravação da numeração de identificação veicular (chassi/VIS) nos vidros após substituição.',
@@ -576,6 +686,83 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     alt: 'Imagem ilustrativa de vidro panorâmico automotivo para SUV',
     imageFit: 'contain',
     isIllustrative: true,
+  },
+  {
+    id: 'gal-serv-parabrisa-ventosas',
+    category: 'servicos',
+    categoryLabel: 'Para-brisa',
+    title: 'Instalação de Para-brisa com Ventosas Profissionais',
+    caption:
+      'Assentamento técnico de para-brisa laminado utilizando dupla ventosa de fixação e capa protetora no interior do veículo.',
+    image: REAL_PHOTOS.servicoParabrisaVentosas,
+    alt: 'Instalação técnica de para-brisa com dupla ventosa profissional dentro da oficina',
+    isIllustrative: false,
+  },
+  {
+    id: 'gal-serv-retrovisor-1',
+    category: 'servicos',
+    categoryLabel: 'Retrovisores',
+    title: 'Instalação e Fixação de Retrovisor Externo',
+    caption:
+      'Etapa de fixação e regulagem da base do retrovisor externo na coluna da porta do veículo durante atendimento técnico.',
+    image: REAL_PHOTOS.servicoRetrovisorPorta1,
+    alt: 'Técnico realizando fixação com chave de fenda no suporte do retrovisor externo na porta',
+    isIllustrative: false,
+  },
+  {
+    id: 'gal-serv-retrovisor-2',
+    category: 'servicos',
+    categoryLabel: 'Retrovisores',
+    title: 'Substituição e Montagem Interna de Retrovisor',
+    caption:
+      'Montagem e aperto dos pontos internos de fixação de retrovisor externo com proteção individual dentro da oficina.',
+    image: REAL_PHOTOS.servicoRetrovisorPorta2,
+    alt: 'Técnico com óculos e luvas realizando montagem interna do retrovisor na porta aberta do veículo',
+    isIllustrative: false,
+  },
+  {
+    id: 'gal-serv-farol-antes-depois',
+    category: 'servicos',
+    categoryLabel: 'Serviços Especializados',
+    title: 'Restauração de Transparência de Farol — Antes e Depois',
+    caption:
+      'Comparativo técnico demonstrando recuperação de lente automotiva anteriormente opaca para transparência cristalina.',
+    image: REAL_PHOTOS.servicoFarolAntesDepois,
+    alt: 'Comparativo antes e depois de restauração em farol automotivo duplo',
+    isIllustrative: false,
+  },
+  {
+    id: 'gal-serv-farol-polimento-1',
+    category: 'servicos',
+    categoryLabel: 'Serviços Especializados',
+    title: 'Polimento Mecânico de Lente de Farol',
+    caption:
+      'Execução de polimento com politriz e boina de espuma com mascaramento protetor nas bordas do farol.',
+    image: REAL_PHOTOS.servicoPolimentoFarol1,
+    alt: 'Execução de polimento com politriz em lente de farol dianteiro automotivo',
+    isIllustrative: false,
+  },
+  {
+    id: 'gal-serv-farol-vitrificacao',
+    category: 'servicos',
+    categoryLabel: 'Serviços Especializados',
+    title: 'Vitrificação de Farol — Antes e Depois',
+    caption:
+      'Resultado comparativo de tratamento óptico para eliminação de amarelamento e aplicação de vitrificação na lente.',
+    image: REAL_PHOTOS.servicoFarolVitrificado,
+    alt: 'Comparativo antes e depois de vitrificação em farol automotivo',
+    isIllustrative: false,
+  },
+  {
+    id: 'gal-serv-farol-polimento-2',
+    category: 'servicos',
+    categoryLabel: 'Serviços Especializados',
+    title: 'Acabamento de Polimento Técnico em Farol',
+    caption:
+      'Aplicação de boina polidora sobre lente dianteira durante etapa de recuperação da transparência.',
+    image: REAL_PHOTOS.servicoPolimentoFarol2,
+    alt: 'Polimento mecânico aplicado com boina diretamente em farol dianteiro automotivo',
+    isIllustrative: false,
   },
 ];
 

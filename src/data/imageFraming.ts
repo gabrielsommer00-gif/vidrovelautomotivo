@@ -249,6 +249,44 @@ const IMAGE_FRAMING_RULES: Record<string, ImageFramingRule> = {
     fitMode: 'cover',
     positionClass: 'object-center',
   },
+  '/assets/vidrovel/servicos/instalacao-parabrisa-ventosas.jpg': {
+    fitMode: 'cover',
+    wideFitMode: 'cover',
+    positionClass: 'object-[50%_46%]',
+    widePositionClass: 'object-[50%_48%]',
+  },
+  '/assets/vidrovel/servicos/instalacao-retrovisor-porta-1.jpg': {
+    fitMode: 'contain-ambient',
+    wideFitMode: 'contain-ambient',
+    positionClass: 'object-center',
+  },
+  '/assets/vidrovel/servicos/substituicao-retrovisor-porta-2.jpg': {
+    fitMode: 'contain-ambient',
+    wideFitMode: 'contain-ambient',
+    positionClass: 'object-center',
+  },
+  '/assets/vidrovel/servicos/polimento-farol-execucao-1.jpg': {
+    fitMode: 'cover',
+    wideFitMode: 'cover',
+    positionClass: 'object-[46%_48%]',
+    widePositionClass: 'object-[48%_48%]',
+  },
+  '/assets/vidrovel/servicos/restauracao-farol-antes-depois.jpg': {
+    fitMode: 'cover',
+    wideFitMode: 'contain-ambient',
+    positionClass: 'object-center',
+    widePositionClass: 'object-center',
+  },
+  '/assets/vidrovel/servicos/vitrificacao-farol-antes-depois.jpg': {
+    fitMode: 'contain-ambient',
+    wideFitMode: 'contain-ambient',
+    positionClass: 'object-center',
+  },
+  '/assets/vidrovel/servicos/polimento-farol-execucao-2.jpg': {
+    fitMode: 'contain-ambient',
+    wideFitMode: 'contain-ambient',
+    positionClass: 'object-center',
+  },
 };
 
 export interface ResolvedImageFraming {
