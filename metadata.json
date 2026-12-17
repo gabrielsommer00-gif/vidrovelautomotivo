@@ -1,0 +1,6 @@
+{
+  "name": "VIDROVEL — Vidros Automotivos e Acessórios em Mauá",
+  "description": "Vidrovel Peças e Serviços Ltda em Mauá/SP. Especialista desde 1996 em para-brisas, vidros automotivos, reparo de trincas, máquinas de vidro, películas e acessórios.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

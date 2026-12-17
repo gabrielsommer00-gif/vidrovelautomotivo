@@ -1,0 +1,230 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "Produto automotivo da VIDROVEL integrado à vitrine e ao anúncio individual no Mercado Livre.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Nome completo do produto automotivo.",
+          "minLength": 3,
+          "maxLength": 140
+        },
+        "category": {
+          "type": "string",
+          "description": "Categoria principal do catálogo VIDROVEL.",
+          "enum": [
+            "vidros-automotivos",
+            "para-brisas",
+            "vidros-laterais",
+            "vigias-traseiras",
+            "lanternas-automotivas",
+            "retrovisores",
+            "colas-acessorios-instalacao",
+            "maquinas-motores-vidro",
+            "acessorios-automotivos"
+          ]
+        },
+        "vehicleBrand": {
+          "type": "string",
+          "description": "Marca do veículo compatível.",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "vehicleModel": {
+          "type": "string",
+          "description": "Modelo do veículo compatível.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "vehicleYear": {
+          "type": "string",
+          "description": "Ano ou faixa de aplicação do veículo.",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "partSide": {
+          "type": "string",
+          "description": "Lado ou posição da peça no veículo.",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "description": {
+          "type": "string",
+          "description": "Descrição técnica e comercial do produto.",
+          "minLength": 5,
+          "maxLength": 800
+        },
+        "skuCode": {
+          "type": "string",
+          "description": "Código ou referência comercial do produto.",
+          "maxLength": 60
+        },
+        "hasPrice": {
+          "type": "boolean",
+          "description": "Indica se há preço atualizado cadastrado para exibição."
+        },
+        "priceCents": {
+          "type": "integer",
+          "description": "Preço em centavos de Real quando hasPrice for verdadeiro (0 quando não informado)."
+        },
+        "priceUpdatedAt": {
+          "type": "string",
+          "description": "Data de referência da última atualização de preço informada pelo administrador.",
+          "maxLength": 30
+        },
+        "imageUrl": {
+          "type": "string",
+          "description": "Fotografia original do produto (URL local, HTTPS ou imagem enviada comprimida).",
+          "minLength": 1,
+          "maxLength": 300000
+        },
+        "imageAlt": {
+          "type": "string",
+          "description": "Texto alternativo descritivo da fotografia.",
+          "minLength": 3,
+          "maxLength": 200
+        },
+        "mercadoLivreUrl": {
+          "type": "string",
+          "description": "Link individual original do anúncio oficial VIDROVEL no Mercado Livre (vazio se ainda não vinculado).",
+          "maxLength": 500
+        },
+        "externalId": {
+          "type": "string",
+          "description": "Identificador único do anúncio no Mercado Livre (ex.: MLB5014349311) para prevenção de duplicidade.",
+          "maxLength": 40
+        },
+        "normalizedMlUrl": {
+          "type": "string",
+          "description": "URL canônica normalizada do anúncio no Mercado Livre para detecção de duplicidade.",
+          "maxLength": 500
+        },
+        "categoryLabel": {
+          "type": "string",
+          "description": "Rótulo de exibição da categoria para suporte dinâmico sem duplicação.",
+          "maxLength": 60
+        },
+        "specifications": {
+          "type": "array",
+          "description": "Lista de características principais e especificações técnicas reais do produto (máximo 12 itens)."
+        },
+        "galleryImages": {
+          "type": "array",
+          "description": "Galeria de fotografias tratadas do produto (máximo 6 imagens)."
+        },
+        "featured": {
+          "type": "boolean",
+          "description": "Define se o produto é destacado na página inicial."
+        },
+        "active": {
+          "type": "boolean",
+          "description": "Define se o produto está ativo e visível na vitrine pública."
+        },
+        "createdByUid": {
+          "type": "string",
+          "description": "UID do administrador que cadastrou o item.",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp de criação do produto."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp da última atualização do produto."
+        }
+      },
+      "required": [
+        "name",
+        "category",
+        "vehicleBrand",
+        "vehicleModel",
+        "vehicleYear",
+        "partSide",
+        "description",
+        "skuCode",
+        "hasPrice",
+        "priceCents",
+        "priceUpdatedAt",
+        "imageUrl",
+        "imageAlt",
+        "mercadoLivreUrl",
+        "featured",
+        "active",
+        "createdByUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Administrador autorizado a gerenciar o catálogo de produtos VIDROVEL.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["email", "displayName", "role", "createdAt"]
+    },
+    "CatalogMeta": {
+      "title": "CatalogMeta",
+      "description": "Controle de inicialização e status administrativo do catálogo.",
+      "type": "object",
+      "properties": {
+        "seeded": {
+          "type": "boolean"
+        },
+        "updatedByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["seeded", "updatedByUid", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": {
+        "$ref": "#/entities/Product"
+      },
+      "description": "Coleção principal de produtos da vitrine integrada ao Mercado Livre."
+    },
+    "/admins/{adminId}": {
+      "schema": {
+        "$ref": "#/entities/AdminUser"
+      },
+      "description": "Lista de administradores autorizados para gerenciamento do catálogo."
+    },
+    "/catalogMeta/{metaId}": {
+      "schema": {
+        "$ref": "#/entities/CatalogMeta"
+      },
+      "description": "Metadados de inicialização do catálogo."
+    }
+  }
+}

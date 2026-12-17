@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    --vidrovel-red: #C8161D;
+    --vidrovel-red-dark: #9F1117;
+    --vidrovel-yellow: #FACC15;
+    --vidrovel-black: #0B0C0E;
+    --vidrovel-graphite: #181A1F;
+  }
+
+  html, body {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-tech {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@keyframes vidrovelLogoSheen {
+  0% {
+    background-position: 150% 0;
+  }
+  58% {
+    background-position: -60% 0;
+  }
+  100% {
+    background-position: -60% 0;
+  }
+}
+
+.vidrovel-logo-sheen {
+  background-image: linear-gradient(
+    112deg,
+    transparent 0%,
+    transparent 42%,
+    rgba(255, 255, 255, 0.24) 50%,
+    transparent 58%,
+    transparent 100%
+  );
+  background-size: 230% 100%;
+  background-repeat: no-repeat;
+  -webkit-mask-image: url('/assets/vidrovel/logo-oficial.png');
+  mask-image: url('/assets/vidrovel/logo-oficial.png');
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  animation: vidrovelLogoSheen 6.5s ease-in-out infinite;
+}
+
+@keyframes vidrovelScrollFloat {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.78;
+  }
+  50% {
+    transform: translateY(6px);
+    opacity: 1;
+  }
+}
+
+.vidrovel-scroll-float {
+  animation: vidrovelScrollFloat 2.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .vidrovel-logo-sheen {
+    display: none;
+  }
+}
+
